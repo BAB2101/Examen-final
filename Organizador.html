@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nueva Feria - Feria de Frutas</title>
+  <style>
+    :root {
+      --green-primary: #2E7D32;
+      --green-dark: #1B5E20;
+      --green-light: #E8F5E9;
+      --green-border: #A5D6A7;
+      --cream-bg: #FAF7F0;
+      --cream-card: #FFFDF8;
+      --cream-input: #F5F0E4;
+      --text-main: #233024;
+      --text-muted: #5F6F60;
+      --border-soft: #E2DACB;
+      --orange-grad: linear-gradient(135deg, #FFB300 0%, #F57C00 100%);
+      --orange-shadow: rgba(245, 124, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #E6E1D6;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      color: var(--text-main);
+    }
+
+    .mobile-shell {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background-color: var(--cream-bg);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.14);
+      position: relative;
+    }
+
+    /* Barra superior verde */
+    .top-bar {
+      background-color: var(--green-primary);
+      color: var(--cream-card);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 10px rgba(27, 94, 32, 0.22);
+    }
+
+    .btn-back-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 253, 248, 0.35);
+      background: rgba(255, 253, 248, 0.14);
+      color: var(--cream-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .btn-back-icon:active {
+      transform: scale(0.93);
+      background: rgba(255, 253, 248, 0.26);
+    }
+
+    .top-bar h1 {
+      font-size: 1.22rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    /* Barra de progreso */
+    .progress-section {
+      background-color: var(--cream-card);
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--green-dark);
+    }
+
+    .progress-badge {
+      background: var(--green-light);
+      color: var(--green-primary);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background-color: var(--cream-input);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #43A047, #2E7D32);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Contenido desplazable */
+    .content {
+      flex: 1;
+      padding: 16px 16px 104px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background-color: var(--cream-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 15px;
+      box-shadow: 0 2px 8px rgba(35, 48, 36, 0.04);
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 8px;
+    }
+
+    .field-hint {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .input-cream,
+    .textarea-cream {
+      width: 100%;
+      background-color: var(--cream-input);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.93rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .input-cream:focus,
+    .textarea-cream:focus {
+      border-color: var(--green-primary);
+      background-color: var(--cream-card);
+    }
+
+    .textarea-cream {
+      resize: vertical;
+      min-height: 82px;
+      line-height: 1.4;
+    }
+
+    .spacer-12 {
+      height: 12px;
+    }
+
+    /* Cuadro de imagen / logo */
+    .upload-box {
+      border: 2px dashed var(--green-border);
+      background-color: var(--cream-input);
+      border-radius: 14px;
+      min-height: 145px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .upload-box:hover {
+      background-color: var(--green-light);
+      border-color: var(--green-primary);
+    }
+
+    .upload-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--cream-card);
+      color: var(--green-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .upload-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    .upload-sub {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .preview-container {
+      display: none;
+      width: 100%;
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .preview-container img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      display: block;
+      border-radius: 12px;
+    }
+
+    .preview-actions {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-mini {
+      background: rgba(255, 253, 248, 0.94);
+      color: var(--green-dark);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-mini.danger {
+      color: #C62828;
+    }
+
+    /* Calendario todos los días disponibles */
+    .calendar-wrapper {
+      background-color: var(--cream-input);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .calendar-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .calendar-month {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      text-transform: capitalize;
+    }
+
+    .cal-arrow {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background-color: var(--cream-card);
+      color: var(--green-primary);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .calendar-weekdays,
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      gap: 4px;
+    }
+
+    .calendar-weekdays span {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding-bottom: 4px;
+    }
+
+    .cal-day {
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      border: 1.5px solid var(--green-border);
+      background-color: var(--cream-card);
+      color: var(--text-main);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .cal-day:hover {
+      border-color: var(--green-primary);
+      background-color: var(--green-light);
+    }
+
+    .cal-day.selected {
+      background-color: var(--green-primary);
+      border-color: var(--green-primary);
+      color: var(--cream-card);
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(46, 125, 50, 0.35);
+    }
+
+    .cal-empty {
+      aspect-ratio: 1 / 1;
+    }
+
+    .selected-days-pill {
+      margin-top: 10px;
+      font-size: 0.79rem;
+      color: var(--green-dark);
+      background-color: var(--green-light);
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-weight: 600;
+    }
+
+    /* Horarios Inicio y Final con AM/PM */
+    .time-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .time-box {
+      background-color: var(--cream-input);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .time-box-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .time-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .time-select {
+      flex: 1;
+      background-color: var(--cream-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 9px;
+      padding: 7px 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .ampm-toggle {
+      display: flex;
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1.5px solid var(--green-primary);
+    }
+
+    .ampm-btn {
+      padding: 6px 7px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      border: none;
+      background: var(--cream-card);
+      color: var(--green-primary);
+      cursor: pointer;
+    }
+
+    .ampm-btn.active {
+      background: var(--green-primary);
+      color: var(--cream-card);
+    }
+
+    /* Buscador de lugar o establecimiento */
+    .search-wrapper {
+      position: relative;
+    }
+
+    .search-input {
+      padding-left: 38px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--green-primary);
+      pointer-events: none;
+    }
+
+    .places-list {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .place-item {
+      background-color: var(--cream-input);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.83rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .place-item:hover,
+    .place-item.selected {
+      background-color: var(--green-light);
+      border-color: var(--green-primary);
+    }
+
+    .place-name {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .place-addr {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* Sugerencias rápidas de normas */
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip-rule {
+      background-color: var(--cream-input);
+      border: 1px solid var(--green-border);
+      color: var(--green-dark);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip-rule:hover {
+      background-color: var(--green-light);
+    }
+
+    /* Barra inferior verde */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 430px;
+      background-color: var(--green-primary);
+      padding: 12px 16px;
+      display: flex;
+      gap: 12px;
+      z-index: 30;
+      box-shadow: 0 -3px 12px rgba(27, 94, 32, 0.22);
+    }
+
+    .btn-footer {
+      flex: 1;
+      padding: 13px 16px;
+      border-radius: 13px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-footer:active {
+      transform: scale(0.97);
+    }
+
+    .btn-atras {
+      background-color: var(--cream-card);
+      color: var(--green-dark);
+      border: 1.5px solid var(--cream-bg);
+    }
+
+    .btn-siguiente {
+      background: var(--orange-grad);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px var(--orange-shadow);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Modal resumen */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 30, 20, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      background-color: var(--cream-card);
+      border-radius: 18px;
+      padding: 20px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-card h2 {
+      color: var(--green-primary);
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .modal-summary {
+      background: var(--cream-input);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      margin-bottom: 14px;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .modal-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: var(--orange-grad);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-shell">
+    <!-- Barra superior -->
+    <header class="top-bar">
+      <button class="btn-back-icon" type="button" aria-label="Volver" onclick="handleBack()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5"></path>
+          <path d="M12 19l-7-7 7-7"></path>
+        </svg>
+      </button>
+      <h1>Nueva feria</h1>
+    </header>
+
+    <!-- Pasos completados -->
+    <section class="progress-section">
+      <div class="progress-header">
+        <span id="progressText">Paso 0 de 2 completado</span>
+        <span class="progress-badge" id="progressPercent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </section>
+
+    <!-- Formulario principal -->
+    <main class="content">
+      <!-- Título y Descripción -->
+      <section class="card">
+        <label class="field-label" for="fairTitle">
+          <span>Título</span>
+          <span class="field-hint">Obligatorio</span>
+        </label>
+        <input
+          id="fairTitle"
+          class="input-cream"
+          type="text"
+          placeholder="Ej. Gran Feria Orgánica del Valle"
+          oninput="updateProgress()"
+        />
+
+        <div class="spacer-12"></div>
+
+        <label class="field-label" for="fairDesc">
+          <span>Descripción</span>
+          <span class="field-hint">Detalles del evento</span>
+        </label>
+        <textarea
+          id="fairDesc"
+          class="textarea-cream"
+          placeholder="Describe los productos frescos, productores invitados y actividades de la feria..."
+          oninput="updateProgress()"
+        ></textarea>
+      </section>
+
+      <!-- Insertar imagen o logo -->
+      <section class="card">
+        <div class="field-label">
+          <span>Insertar imagen o logo</span>
+          <span class="field-hint">PNG, JPG</span>
+        </div>
+
+        <input type="file" id="logoInput" accept="image/*" hidden onchange="handleImageUpload(event)" />
+
+        <div class="upload-box" id="uploadBox" onclick="document.getElementById('logoInput').click()">
+          <div class="upload-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <path d="M21 15l-5-5L5 21"></path>
+            </svg>
+          </div>
+          <div class="upload-title">Toca para subir imagen o logo</div>
+          <div class="upload-sub">Se mostrará como portada oficial de la feria</div>
+        </div>
+
+        <div class="preview-container" id="previewContainer">
+          <img id="previewImg" src="" alt="Vista previa de la feria" />
+          <div class="preview-actions">
+            <button type="button" class="btn-mini" onclick="document.getElementById('logoInput').click()">Cambiar</button>
+            <button type="button" class="btn-mini danger" onclick="removeImage()">Quitar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Días de la feria (Todos disponibles) -->
+      <section class="card">
+        <div class="field-label">
+          <span>Días de la feria</span>
+          <span class="field-hint">Todos los días disponibles</span>
+        </div>
+
+        <div class="calendar-wrapper">
+          <div class="calendar-nav">
+            <button type="button" class="cal-arrow" onclick="changeMonth(-1)">‹</button>
+            <span class="calendar-month" id="calendarMonthLabel"></span>
+            <button type="button" class="cal-arrow" onclick="changeMonth(1)">›</button>
+          </div>
+
+          <div class="calendar-weekdays">
+            <span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span><span>Do</span>
+          </div>
+
+          <div class="calendar-grid" id="calendarGrid"></div>
+
+          <div class="selected-days-pill" id="selectedDaysSummary">
+            Selecciona uno o varios días en el calendario
+          </div>
+        </div>
+      </section>
+
+      <!-- Hora de inicio y hora de final (AM/PM) -->
+      <section class="card">
+        <div class="field-label">
+          <span>Hora</span>
+          <span class="field-hint">Inicio y cierre</span>
+        </div>
+
+        <div class="time-row">
+          <!-- Hora de inicio -->
+          <div class="time-box">
+            <span class="time-box-title">Hora de inicio</span>
+            <div class="time-controls">
+              <select id="startHour" class="time-select" onchange="updateProgress()">
+                <option value="06:00">06:00</option>
+                <option value="07:00" selected>07:00</option>
+                <option value="08:00">08:00</option>
+                <option value="09:00">09:00</option>
+                <option value="10:00">10:00</option>
+                <option value="11:00">11:00</option>
+                <option value="12:00">12:00</option>
+              </select>
+              <div class="ampm-toggle">
+                <button type="button" class="ampm-btn active" id="startAM" onclick="setPeriod('start', 'AM')">AM</button>
+                <button type="button" class="ampm-btn" id="startPM" onclick="setPeriod('start', 'PM')">PM</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hora de final -->
+          <div class="time-box">
+            <span class="time-box-title">Hora de final</span>
+            <div class="time-controls">
+              <select id="endHour" class="time-select" onchange="updateProgress()">
+                <option value="01:00">01:00</option>
+                <option value="02:00">02:00</option>
+                <option value="03:00">03:00</option>
+                <option value="04:00" selected>04:00</option>
+                <option value="05:00">05:00</option>
+                <option value="06:00">06:00</option>
+                <option value="07:00">07:00</option>
+              </select>
+              <div class="ampm-toggle">
+                <button type="button" class="ampm-btn" id="endAM" onclick="setPeriod('end', 'AM')">AM</button>
+                <button type="button" class="ampm-btn active" id="endPM" onclick="setPeriod('end', 'PM')">PM</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lugar o establecimiento -->
+      <section class="card">
+        <label class="field-label" for="placeSearch">
+          <span>Lugar o establecimiento</span>
+          <span class="field-hint">Buscar sede</span>
+        </label>
+
+        <div class="search-wrapper">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            id="placeSearch"
+            class="input-cream search-input"
+            type="text"
+            placeholder="Buscar parque, plaza o mercado..."
+            oninput="filterPlaces()"
+          />
+        </div>
+
+        <div class="places-list" id="placesList"></div>
+      </section>
+
+      <!-- Normas y reglas -->
+      <section class="card">
+        <label class="field-label" for="fairRules">
+          <span>Normas y reglas</span>
+          <span class="field-hint">Lineamientos</span>
+        </label>
+        <textarea
+          id="fairRules"
+          class="textarea-cream"
+          placeholder="Escribe las normas y reglas para vendedores y asistentes..."
+          oninput="updateProgress()"
+        ></textarea>
+
+        <div class="chips-row">
+          <button type="button" class="chip-rule" onclick="appendRule('• Uso obligatorio de empaques biodegradables.')">+ Empaques eco</button>
+          <button type="button" class="chip-rule" onclick="appendRule('• Solo frutas y productos frescos de temporada.')">+ Producto fresco</button>
+          <button type="button" class="chip-rule" onclick="appendRule('• Mantener el puesto limpio y precios visibles.')">+ Higiene y precios</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Barra inferior fija -->
+    <footer class="bottom-bar">
+      <button type="button" class="btn-footer btn-atras" onclick="handleBack()">Atrás</button>
+      <button type="button" class="btn-footer btn-siguiente" onclick="submitFair()">Siguiente</button>
+    </footer>
+  </div>
+
+  <!-- Modal de confirmación -->
+  <div class="modal-backdrop" id="summaryModal">
+    <div class="modal-card">
+      <h2>¡Feria lista para publicar!</h2>
+      <div class="modal-summary" id="modalSummaryContent"></div>
+      <button type="button" class="modal-btn" onclick="closeModal()">Confirmar y continuar</button>
+    </div>
+  </div>
+
+  <script>
+    // Estado de la aplicación
+    const state = {
+      currentDate: new Date(2026, 11, 1), // Diciembre 2026
+      selectedDates: new Set(),
+      startPeriod: 'AM',
+      endPeriod: 'PM',
+      hasImage: false,
+      selectedPlace: ''
+    };
+
+    const samplePlaces = [
+      { name: 'Parque Media Luna - San Miguel', addr: 'Av. Federico Gallese cdra. 4' },
+      { name: 'Plaza Principal del Valle Verde', addr: 'Jr. Los Frutales 210' },
+      { name: 'Mercado Ecológico La Cosecha', addr: 'Av. La Marina 1450' },
+      { name: 'Explanada Campo Ferial Sur', addr: 'Calle Los Huertos 89' }
+    ];
+
+    const monthNames = [
+      'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+      'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+    ];
+
+    // Renderizar calendario con TODOS los días disponibles
+    function renderCalendar() {
+      const year = state.currentDate.getFullYear();
+      const month = state.currentDate.getMonth();
+
+      document.getElementById('calendarMonthLabel').textContent = `${monthNames[month]} ${year}`;
+
+      const grid = document.getElementById('calendarGrid');
+      grid.innerHTML = '';
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const startOffset = (firstDay === 0) ? 6 : firstDay - 1; // Lunes como primer día
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      for (let i = 0; i < startOffset; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'cal-empty';
+        grid.appendChild(empty);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateKey = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cal-day' + (state.selectedDates.has(dateKey) ? ' selected' : '');
+        btn.textContent = day;
+        btn.onclick = () => toggleDate(dateKey);
+        grid.appendChild(btn);
+      }
+
+      updateSelectedDaysText();
+    }
+
+    function changeMonth(delta) {
+      state.currentDate.setMonth(state.currentDate.getMonth() + delta);
+      renderCalendar();
+    }
+
+    function toggleDate(dateKey) {
+      if (state.selectedDates.has(dateKey)) {
+        state.selectedDates.delete(dateKey);
+      } else {
+        state.selectedDates.add(dateKey);
+      }
+      renderCalendar();
+      updateProgress();
+    }
+
+    function updateSelectedDaysText() {
+      const box = document.getElementById('selectedDaysSummary');
+      if (state.selectedDates.size === 0) {
+        box.textContent = 'Selecciona uno o varios días en el calendario';
+        return;
+      }
+      const sorted = Array.from(state.selectedDates).sort();
+      const formatted = sorted.map(d => {
+        const [y, m, day] = d.split('-');
+        return `${parseInt(day, 10)}/${parseInt(m, 10)}`;
+      });
+      box.textContent = `Días seleccionados (${sorted.length}): ${formatted.join(', ')}`;
+    }
+
+    // AM / PM
+    function setPeriod(target, period) {
+      if (target === 'start') {
+        state.startPeriod = period;
+        document.getElementById('startAM').classList.toggle('active', period === 'AM');
+        document.getElementById('startPM').classList.toggle('active', period === 'PM');
+      } else {
+        state.endPeriod = period;
+        document.getElementById('endAM').classList.toggle('active', period === 'AM');
+        document.getElementById('endPM').classList.toggle('active', period === 'PM');
+      }
+      updateProgress();
+    }
+
+    // Imagen o logo
+    function handleImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        document.getElementById('previewImg').src = e.target.result;
+        document.getElementById('uploadBox').style.display = 'none';
+        document.getElementById('previewContainer').style.display = 'block';
+        state.hasImage = true;
+        updateProgress();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeImage() {
+      document.getElementById('logoInput').value = '';
+      document.getElementById('previewImg').src = '';
+      document.getElementById('previewContainer').style.display = 'none';
+      document.getElementById('uploadBox').style.display = 'flex';
+      state.hasImage = false;
+      updateProgress();
+    }
+
+    // Buscador de lugar
+    function filterPlaces() {
+      const query = document.getElementById('placeSearch').value.trim().toLowerCase();
+      state.selectedPlace = document.getElementById('placeSearch').value.trim();
+      const list = document.getElementById('placesList');
+      list.innerHTML = '';
+
+      const filtered = samplePlaces.filter(
+        p => p.name.toLowerCase().includes(query) || p.addr.toLowerCase().includes(query)
+      );
+
+      filtered.forEach(place => {
+        const item = document.createElement('div');
+        item.className = 'place-item' + (state.selectedPlace === place.name ? ' selected' : '');
+        item.innerHTML = `
+          <div>
+            <div class="place-name">${place.name}</div>
+            <div class="place-addr">${place.addr}</div>
+          </div>
+          <span style="color: var(--green-primary); font-weight: 800;">✓</span>
+        `;
+        item.onclick = () => {
+          document.getElementById('placeSearch').value = place.name;
+          state.selectedPlace = place.name;
+          filterPlaces();
+          updateProgress();
+        };
+        list.appendChild(item);
+      });
+
+      updateProgress();
+    }
+
+    // Normas rápidas
+    function appendRule(ruleText) {
+      const textarea = document.getElementById('fairRules');
+      if (!textarea.value.includes(ruleText)) {
+        textarea.value = textarea.value
+          ? `${textarea.value.trim()}
+${ruleText}`
+          : ruleText;
+        updateProgress();
+      }
+    }
+
+    // Progreso de pasos (0 de 2 -> 1 de 2 -> 2 de 2)
+    function updateProgress() {
+      const titleOk = document.getElementById('fairTitle').value.trim().length >= 3;
+      const descOk = document.getElementById('fairDesc').value.trim().length >= 5;
+      const daysOk = state.selectedDates.size > 0;
+      const placeOk = document.getElementById('placeSearch').value.trim().length >= 3;
+      const rulesOk = document.getElementById('fairRules').value.trim().length >= 5;
+
+      const step1Complete = titleOk && descOk && daysOk;
+      const step2Complete = step1Complete && placeOk && rulesOk;
+
+      let steps = 0;
+      if (step2Complete) steps = 2;
+      else if (step1Complete) steps = 1;
+
+      const pct = steps === 2 ? 100 : steps === 1 ? 50 : 0;
+      document.getElementById('progressText').textContent = `Paso ${steps} de 2 completado`;
+      document.getElementById('progressPercent').textContent = `${pct}%`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+    }
+
+    // Navegación y envío
+    function handleBack() {
+      if (confirm('¿Deseas regresar a la pantalla anterior?')) {
+        window.history.back();
+      }
+    }
+
+    function submitFair() {
+      const title = document.getElementById('fairTitle').value.trim();
+      const desc = document.getElementById('fairDesc').value.trim();
+      const place = document.getElementById('placeSearch').value.trim();
+      const rules = document.getElementById('fairRules').value.trim();
+      const startTime = `${document.getElementById('startHour').value} ${state.startPeriod}`;
+      const endTime = `${document.getElementById('endHour').value} ${state.endPeriod}`;
+
+      if (!title || state.selectedDates.size === 0 || !place) {
+        alert('Por favor completa al menos el título, un día en el calendario y el lugar de la feria.');
+        return;
+      }
+
+      const days = Array.from(state.selectedDates).sort().join(', ');
+
+      document.getElementById('modalSummaryContent').innerHTML = `
+        <strong>Título:</strong> ${title}<br>
+        <strong>Descripción:</strong> ${desc || 'Sin descripción adicional'}<br>
+        <strong>Imagen/Logo:</strong> ${state.hasImage ? 'Cargada correctamente' : 'Sin imagen'}<br>
+        <strong>Días:</strong> ${days}<br>
+        <strong>Horario:</strong> ${startTime} a ${endTime}<br>
+        <strong>Lugar:</strong> ${place}<br>
+        <strong>Normas:</strong><br>${rules ? rules.replace(/
+/g, '<br>') : 'Estándar de la feria'}
+      `;
+      document.getElementById('summaryModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('summaryModal').classList.remove('open');
+    }
+
+    // Inicialización
+    renderCalendar();
+    filterPlaces();
+    updateProgress();
+  </script>
+</body>
+</html>
